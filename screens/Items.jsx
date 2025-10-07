@@ -16,7 +16,9 @@ const Items = ({ data }) => {
         <FlatList
           data={data}
           keyExtractor={item => item.id.toString()}
+          style={styles.list}
           contentContainerStyle={styles.listContent}
+          ItemSeparatorComponent={() => <View style={{ height: 12 }} />}
           renderItem={({ item }) => {
             // const itemStyle =
             //   item.quantity < 5 ? { backgroundColor: '#FFBDBD' } : {};
@@ -52,6 +54,7 @@ export default Items;
 
 const styles = StyleSheet.create({
   container: {
+    flex: 1,
     gap: 12,
   },
   subHeading: {
@@ -61,12 +64,12 @@ const styles = StyleSheet.create({
   headingContainer: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    paddingVertical: 12,
-    paddingHorizontal: 16,
-    borderRadius: 14,
-    backgroundColor: palette.surfaceMuted,
-    borderWidth: 1,
-    borderColor: palette.border,
+    // paddingVertical: 12,
+    // paddingHorizontal: 16,
+    // borderRadius: 14,
+    // backgroundColor: palette.surfaceMuted,
+    // borderWidth: 1,
+    // borderColor: palette.border,
   },
   headingText: {
     fontSize: 14,
@@ -77,19 +80,23 @@ const styles = StyleSheet.create({
     fontFamily: 'Poppins-Regular',
   },
   itemContainer: {
-    paddingVertical: 16,
+    // paddingVertical: 16,
     gap: 10,
   },
+  list: {
+    flex: 1,
+  },
   listContent: {
-    paddingBottom: 12,
+    paddingBottom: 24,
   },
   itemRow: {
     flexDirection: 'row',
+    alignItems: 'center',
     borderRadius: 7,
     justifyContent: 'space-between',
     paddingVertical: 14,
     paddingHorizontal: 16,
-    marginBottom: 12,
+
     backgroundColor: palette.surface,
     borderWidth: 1,
     borderColor: palette.border,
@@ -104,12 +111,16 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     color: palette.text,
     fontFamily: 'Poppins-Regular',
+    flex: 1,
+    marginRight: 12,
+    flexShrink: 1,
   },
   itemQuantity: {
     fontSize: 14,
     fontWeight: '600',
     color: palette.text,
     fontFamily: 'Poppins-Regular',
+    textAlign: 'right',
   },
   itemQuantityLow: {
     color: palette.danger,

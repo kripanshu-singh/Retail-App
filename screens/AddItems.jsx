@@ -87,7 +87,7 @@ const AddItems = ({ data = [], setData }) => {
           isEditing && styles.rowEditing,
         ]}
       >
-        <View style={styles.rowInfo}>
+        <View style={styles.rowInfo} >
           <Text style={styles.rowName}>{item.name}</Text>
           <Text
             style={[styles.rowQuantity, isLowStock && styles.rowQuantityLow]}
@@ -191,6 +191,7 @@ const AddItems = ({ data = [], setData }) => {
         <View style={styles.listSection}>
           <Text style={styles.listTitle}>Current inventory</Text>
           <FlatList
+            style={styles.list}
             data={data}
             keyExtractor={item => item.id.toString()}
             renderItem={renderItem}
@@ -219,6 +220,7 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   container: {
+    // flex: 1,
     marginTop: 8,
     backgroundColor: palette.surface,
     borderRadius: 20,
@@ -305,6 +307,7 @@ const styles = StyleSheet.create({
   },
   listSection: {
     gap: 12,
+    flex: 1,
   },
   listTitle: {
     fontSize: 14,
@@ -313,9 +316,12 @@ const styles = StyleSheet.create({
     color: palette.textMuted,
     fontFamily: 'Poppins-Regular',
   },
+  list: {
+    flex: 1,
+  },
   listContent: {
     gap: 12,
-    paddingBottom: 4,
+    paddingBottom: 16,
   },
   emptyContent: {
     flexGrow: 1,
@@ -361,14 +367,16 @@ const styles = StyleSheet.create({
     borderColor: palette.primary,
   },
   rowInfo: {
-    maxWidth: '55%',
+    flex: 1,
     gap: 4,
+    paddingRight: 12,
   },
   rowName: {
     fontSize: 15,
     fontWeight: '600',
     color: palette.text,
     fontFamily: 'Poppins-Regular',
+    // flexShrink: 1,
   },
   rowQuantity: {
     fontSize: 13,
@@ -394,6 +402,7 @@ const styles = StyleSheet.create({
   rowActions: {
     flexDirection: 'row',
     gap: 10,
+    flexShrink: 0,
   },
   actionButton: {
     paddingVertical: 8,
